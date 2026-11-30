@@ -1,0 +1,22 @@
+
+from itertools import permutations
+
+n = int(input("Enter number of cities: "))
+
+cost = []
+print("Enter cost matrix:")
+for i in range(n):
+    cost.append(list(map(int, input().split())))
+
+min_cost = float('inf')
+
+for path in permutations(range(1, n)):
+    route = (0,) + path + (0,)
+    total = 0
+
+    for i in range(n):
+        total += cost[route[i]][route[i+1]]
+
+    min_cost = min(min_cost, total)
+
+print("Minimum travelling cost:", min_cost)
