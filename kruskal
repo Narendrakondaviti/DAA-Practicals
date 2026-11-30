@@ -1,0 +1,38 @@
+
+def kruskal(vertices, edges):
+    parent = {v: v for v in vertices}
+
+    def find(v):
+        if parent[v] != v:
+            parent[v] = find(parent[v])
+        return parent[v]
+
+    mst = []
+    total = 0
+
+    edges.sort(key=lambda x: x[2])
+
+    for u, v, w in edges:
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u != root_v:
+            mst.append((u, v, w))
+            total += w
+            parent[root_u] = root_v
+
+    print("Minimum Spanning Tree:", mst)
+    print("Minimum Cost:", total)
+
+
+vertices = ['A', 'B', 'C', 'D']
+
+edges = [
+    ('A', 'B', 2),
+    ('A', 'C', 3),
+    ('B', 'C', 1),
+    ('B', 'D', 4),
+    ('C', 'D', 5)
+]
+
+kruskal(vertices, edges)
